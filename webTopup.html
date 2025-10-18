@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dimas Store - Top Up Free Fire</title>
+  <style>
+    *{box-sizing:border-box;font-family:'Poppins',sans-serif;}
+    body{margin:0;background:#0f0f0f;color:#fff;}
+    #loginPage{display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;background:linear-gradient(180deg,#1a001f,#000);text-align:center;padding:20px;}
+    #loginPage img{width:120px;margin-bottom:20px;}
+    .login-card{background:#1c1c1c;padding:25px;border-radius:20px;width:90%;max-width:400px;box-shadow:0 0 20px rgba(255,255,255,0.05);}
+    .btn-login{width:100%;padding:12px;border-radius:10px;border:none;font-size:15px;margin:8px 0;cursor:pointer;transition:0.3s;}
+    .btn-login.phone{background:#e50914;color:white;}
+    .btn-login.google{background:#fff;color:#222;}
+    .btn-login.email{background:#2b2b2b;color:#ddd;font-size:14px;}
+    #mainPage{display:none;background:#1a001f;min-height:100vh;}
+    header{background:#4a007a;text-align:center;padding:15px;font-size:20px;font-weight:bold;}
+    .container{width:90%;margin:20px auto;background:#2a0140;border-radius:12px;padding:15px;box-shadow:0 0 15px rgba(0,0,0,0.5);}
+    input{width:100%;padding:10px;border-radius:8px;border:none;margin:5px 0 15px;font-size:15px;}
+    .nominal{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;}
+    .card{background:#5e009e;border-radius:10px;padding:10px;text-align:center;transition:0.3s;cursor:pointer;}
+    .card:hover{background:#7a00e6;transform:scale(1.05);}
+    .pembayaran{display:flex;flex-direction:column;gap:10px;}
+    .pay-card{background:#181818;border:2px solid #2f2f2f;border-radius:12px;padding:12px;display:flex;align-items:center;justify-content:space-between;transition:0.3s;cursor:pointer;}
+    .pay-card:hover{border-color:#7a00e6;background:#242424;}
+    .pay-left{display:flex;align-items:center;gap:10px;}
+    .label-bonus{background:#b50033;color:white;padding:3px 7px;border-radius:6px;font-size:11px;margin-left:5px;}
+    .harga{font-weight:bold;font-size:15px;color:#d5d5d5;}
+    .btn-lainnya{width:100%;background:none;border:1px solid #888;color:#ddd;padding:10px;border-radius:10px;font-size:15px;margin-top:10px;cursor:pointer;}
+    .btn{display:block;width:100%;background:#9d4dff;color:white;border:none;border-radius:10px;padding:15px;font-size:17px;cursor:pointer;margin-top:10px;}
+    footer{text-align:center;padding:10px;font-size:13px;color:#ccc;}
+    marquee{color:#ccc;}
+    #loadingLayer{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#000c;text-align:center;justify-content:center;align-items:center;flex-direction:column;z-index:99;}
+    #loadingLayer h2{margin-bottom:10px;}
+    #kodeBox{font-size:24px;margin-top:10px;letter-spacing:4px;font-weight:bold;color:#00ffcc;}
+  </style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Free_Fire_logo.svg/1024px-Free_Fire_logo.svg.png" alt="logo">
+  <div class="login-card">
+    <h2>Masuk ke Dimas Store</h2>
+    <p>Dapatkan promo dan bonus top up eksklusif 💎</p>
+    <button class="btn-login phone" onclick="masuk()">📱 Lanjutkan dengan Nomor Telepon</button>
+    <button class="btn-login google" onclick="masuk()">🟢 Lanjutkan dengan Google</button>
+    <button class="btn-login email" onclick="masuk()">✉️ Email</button>
+  </div>
+</div>
+
+<!-- MAIN PAGE -->
+<div id="mainPage">
+  <header>💎 Top Up Free Fire - Dimas Store 💎</header>
+
+  <div class="container">
+    <h2>1. Masukkan ID Pemain</h2>
+    <input type="text" id="playerId" placeholder="Masukkan ID Pemain (contoh: 5363266446)">
+
+    <h2>2. Pilih Nominal Top Up</h2>
+    <div class="nominal" id="nominalContainer">
+      <div class="card" onclick="selectNominal(this,'12 Berlian',1800)">12 Berlian<br><b id="harga12">Rp 1.800</b></div>
+      <div class="card" onclick="selectNominal(this,'50 Berlian',6800)">50 Berlian<br><b>Rp 6.800</b></div>
+      <div class="card" onclick="selectNominal(this,'140 Berlian',18500)">140 Berlian<br><b>Rp 18.500</b></div>
+      <div class="card" onclick="selectNominal(this,'355 Berlian',45000)">355 Berlian<br><b>Rp 45.000</b></div>
+    </div>
+
+    <h2>3. Masukkan Kode Promo</h2>
+    <input type="text" id="promo" placeholder="Masukkan kode promo (opsional)">
+    <button class="btn" onclick="pakaiPromo()">Gunakan Kode Promo</button>
+
+    <h2>4. Pilih Metode Pembayaran</h2>
+    <div class="pembayaran">
+      <div class="pay-card" onclick="selectPembayaran(this,'GoPay')">
+        <div class="pay-left">
+          <span>GoPay</span>
+          <span class="label-bonus">Ada Bonus Ekstra</span>
+        </div>
+        <div class="harga">Rp 1.000</div>
+      </div>
+      <div class="pay-card" onclick="selectPembayaran(this,'Dana')">
+        <div class="pay-left">
+          <span>Dana</span>
+          <span class="label-bonus">Ada Bonus Ekstra</span>
+        </div>
+        <div class="harga">Rp 1.000</div>
+      </div>
+      <button class="btn-lainnya">Pembayaran Lainnya</button>
+    </div>
+
+    <h2>5. Masukkan Email (Opsional)</h2>
+    <input type="email" id="email" placeholder="Masukkan email kamu (opsional)">
+    <button class="btn" onclick="konfirmasi()">Konfirmasi & Top Up</button>
+  </div>
+
+  <footer>
+    <marquee behavior="scroll" direction="left" scrollamount="5">
+      © 2025 Dimas Store | 💎 Terima kasih sudah berkunjung!
+    </marquee>
+  </footer>
+</div>
+
+<!-- LOADING LAYER -->
+<div id="loadingLayer">
+  <h2>🔄 Sedang memproses pembayaran...</h2>
+  <p>Mohon tunggu <span id="count">3</span> detik</p>
+  <div id="kodeBox"></div>
+</div>
+
+<script>
+let nominalDipilih=null,pembayaranDipilih=null;
+
+// Masa aktif web 2 hari
+const now = Date.now();
+const start = localStorage.getItem('aktifMulai');
+if (!start) {
+  localStorage.setItem('aktifMulai', now);
+} else {
+  const duaHari = 2 * 24 * 60 * 60 * 1000;
+  if (now - parseInt(start) > duaHari) {
+    document.body.innerHTML = `<div style="display:flex;justify-content:center;align-items:center;height:100vh;text-align:center;flex-direction:column;background:#000;color:#fff;">
+      <h1>⚠️ Masa Aktif Web Berakhir</h1>
+      <p>Silakan hubungi admin <b>Dimas Store</b> untuk memperpanjang akses.</p>
+    </div>`;
+  }
+}
+
+function masuk(){
+  document.getElementById("loginPage").style.display="none";
+  document.getElementById("mainPage").style.display="block";
+}
+
+function selectNominal(el,nama,harga){
+  document.querySelectorAll('.card').forEach(c=>c.style.border='none');
+  el.style.border='3px solid #00ffcc';
+  nominalDipilih={nama,harga};
+}
+
+function selectPembayaran(el,metode){
+  document.querySelectorAll('.pay-card').forEach(c=>c.style.border='2px solid #2f2f2f');
+  el.style.border='2px solid #7a00e6';
+  pembayaranDipilih=metode;
+}
+
+function pakaiPromo(){
+  const kode=document.getElementById('promo').value.trim().toUpperCase();
+  if(kode==='PROMOSEPESIAL'){
+    document.getElementById('harga12').innerText='Rp 982';
+    alert('🎉 Kode promo berhasil! 12 Berlian kini Rp 982');
+  }else{
+    alert('❌ Kode promo tidak valid!');
+  }
+}
+
+function konfirmasi(){
+  const id=document.getElementById('playerId').value;
+  if(!id){alert('⚠️ Masukkan ID pemain dulu!');return;}
+  if(!nominalDipilih||!pembayaranDipilih){alert('⚠️ Pilih nominal dan metode pembayaran!');return;}
+
+  document.getElementById('mainPage').style.display='none';
+  document.getElementById('loadingLayer').style.display='flex';
+
+  let waktu=3;
+  const hitung=setInterval(()=>{
+    waktu--;
+    document.getElementById('count').innerText=waktu;
+    if(waktu<=0){
+      clearInterval(hitung);
+      const kode=Math.floor(100000+Math.random()*900000);
+      document.getElementById('kodeBox').innerText='Kode: '+kode;
+      document.getElementById('promo').value=kode;
+      setTimeout(()=>{
+        document.getElementById('loadingLayer').style.display='none';
+        alert(`✅ Top Up Berhasil!
+-----------------------
+ID: ${id}
+Nominal: ${nominalDipilih.nama}
+Pembayaran: ${pembayaranDipilih}
+Kode: ${kode}
+-----------------------
+Terima kasih telah top up di Dimas Store 💎`);
+        document.getElementById('mainPage').style.display='block';
+      },500);
+    }
+  },1000);
+}
+</script>
+</body>
+</html>
